@@ -3,7 +3,7 @@
 void removeTripAt(int index, int tripId[], string tripName[], string tripDest[],
                   double tripPrice[], int tripSeats[], string tripSeller[], int tripStatus[],
                   int& tripCount, int bookings[][MAX_TRIPS], int userCount) {
-    for (int j = index; j < tripCount - 1; j++) {
+    for (int j = index; j < tripCount - 1; j++) {  
         tripId[j]     = tripId[j + 1];
         tripName[j]   = tripName[j + 1];
         tripDest[j]   = tripDest[j + 1];
