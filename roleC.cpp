@@ -219,7 +219,7 @@ void sellerMenu(int sellerIndex, string userId[], string userName[], int userCou
             default:
                 cout << "Invalid choice." << endl;
         }
-        if (changed) {                                 // save only if something changed
+        if (changed) {                                
             saveTrips(tripId, tripName, tripDest, tripPrice, tripSeats,
                       tripSeller, tripStatus, tripCount);
             saveBookings(bookings, userCount, tripCount);
