@@ -1,10 +1,4 @@
 
-// =====================================================================
-//  PART C  -  MEMBER C: SELLER SECTION
-//  Paste THIRD, under Part B. Everything a seller does.
-// =====================================================================
-
-// Member C - Week 2: shared helper. Deletes trip 'index' by shifting all
 // trip arrays and every column of the bookings grid one step left.
 void removeTripAt(int index, int tripId[], string tripName[], string tripDest[],
                   double tripPrice[], int tripSeats[], string tripSeller[], int tripStatus[],
@@ -22,18 +16,16 @@ void removeTripAt(int index, int tripId[], string tripName[], string tripDest[],
         }
     }
     for (int u = 0; u < userCount; u++) {
-        bookings[u][tripCount - 1] = 0;                // clear old last column
-    }
+        bookings[u][tripCount - 1] = 0;            }
     tripCount--;
 }
 
-// Member D - Week 4: recursive, seats booked on one trip by users 0..u.
+
 int seatsBookedOnTrip(int bookings[][MAX_TRIPS], int u, int tripIndex) {
     if (u < 0) return 0;                               // base case
     return bookings[u][tripIndex] + seatsBookedOnTrip(bookings, u - 1, tripIndex);
 }
 
-// Member C - Week 1
 void viewMyTrips(string sellerId, int tripId[], string tripName[], string tripDest[],
                  double tripPrice[], int tripSeats[], string tripSeller[], int tripStatus[],
                  int tripCount) {
@@ -54,7 +46,6 @@ void viewMyTrips(string sellerId, int tripId[], string tripName[], string tripDe
     if (!any) cout << "You have not added any trips yet." << endl;
 }
 
-// Member C - Week 1 (readInt added in Week 2)
 bool addTrip(string sellerId, int tripId[], string tripName[], string tripDest[],
              double tripPrice[], int tripSeats[], string tripSeller[], int tripStatus[],
              int& tripCount) {
@@ -82,7 +73,7 @@ bool addTrip(string sellerId, int tripId[], string tripName[], string tripDest[]
 
     int newId;
     if (tripCount == 0) newId = 101;
-    else newId = tripId[tripCount - 1] + 1;            // keeps ids in order
+    else newId = tripId[tripCount - 1] + 1;           
 
     tripId[tripCount] = newId;
     tripName[tripCount] = name;
@@ -98,7 +89,7 @@ bool addTrip(string sellerId, int tripId[], string tripName[], string tripDest[]
     return true;
 }
 
-// Member C - Week 2, switched to pointers in Week 4.
+
 bool editTrip(string sellerId, int tripId[], string tripName[], double tripPrice[],
               int tripSeats[], string tripSeller[], int tripStatus[], int tripCount) {
     cout << "Enter the trip id to edit: ";
@@ -112,7 +103,7 @@ bool editTrip(string sellerId, int tripId[], string tripName[], double tripPrice
         cout << "This trip does not belong to you." << endl;
         return false;
     }
-    double* pricePtr = &tripPrice[idx];                // pointers to the real values
+    double* pricePtr = &tripPrice[idx];              
     int* seatsPtr = &tripSeats[idx];
 
     cout << "Current price: " << *pricePtr << ". Enter new price: ";
@@ -125,12 +116,12 @@ bool editTrip(string sellerId, int tripId[], string tripName[], double tripPrice
     }
     *pricePtr = newPrice;
     *seatsPtr = newSeats;
-    tripStatus[idx] = PENDING;                         // admin must check again
+    tripStatus[idx] = PENDING;                         
     cout << "Trip " << tripName[idx] << " updated. Status is now Pending." << endl;
     return true;
 }
 
-// Member C - Week 2: seller deletes own trip only if nobody booked it.
+
 bool deleteTrip(string sellerId, int tripId[], string tripName[], string tripDest[],
                 double tripPrice[], int tripSeats[], string tripSeller[], int tripStatus[],
                 int& tripCount, int bookings[][MAX_TRIPS], int userCount) {
@@ -156,7 +147,7 @@ bool deleteTrip(string sellerId, int tripId[], string tripName[], string tripDes
     return true;
 }
 
-// Member C - Week 2: nested loops; 'continue' skips other sellers' trips.
+
 void viewBookings(string sellerId, string userName[], int userCount, int tripId[],
                   string tripName[], double tripPrice[], string tripSeller[], int tripCount,
                   int bookings[][MAX_TRIPS]) {
@@ -180,7 +171,7 @@ void viewBookings(string sellerId, string userName[], int userCount, int tripId[
     else cout << "Total revenue: " << revenue << endl;
 }
 
-// Member C - menu from Week 1, filled in during Weeks 2 to 4
+
 void sellerMenu(int sellerIndex, string userId[], string userName[], int userCount,
                 int tripId[], string tripName[], string tripDest[], double tripPrice[],
                 int tripSeats[], string tripSeller[], int tripStatus[], int& tripCount,
